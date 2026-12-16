@@ -266,7 +266,7 @@ abstract class Request extends AbstractRequest {
                     $clause = $field.' '.$operator.' ('.str_repeat('?,', $c - 1).'?)';
                 }
                 else {
-                    $clause = $operator === 'IN' ? '1 != 0' : '1 = 1';
+                    $clause = $operator === 'IN' ? '1 != 1' : '1 = 1';
                 }
                 break;
             default:
@@ -298,6 +298,9 @@ abstract class Request extends AbstractRequest {
                 break;
             case 'Float':
                 $this->bindings[] = ['value' => (float) $value, 'type' => \PDO::PARAM_STR];
+                break;
+            case 'Boolean':
+                $this->bindings[] = ['value' => (bool) $value, 'type' => \PDO::PARAM_INT];
                 break;
             case 'Integer':
                 if (is_string($value) && preg_match('/%/', $value)) {

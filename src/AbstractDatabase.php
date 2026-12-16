@@ -4,8 +4,8 @@ namespace Syra;
 abstract class AbstractDatabase {
     protected ?\PDO $link = null;
     protected string $dsn;
-    protected string $user;
-    protected string $password;
+    protected ?string $user = null;
+    protected ?string $password = null;
     protected Array $options = []; // PDO options
     protected int $queries = 0;
 
@@ -56,7 +56,12 @@ abstract class AbstractDatabase {
     }
 
     public function isConnected() {
-        return $this->link instanceof \PDO;
+        try {
+            return $this->link instanceof \PDO && $this->link->query('SELECT 1') !== false;
+        }
+        catch (\PDOException $e) {
+            return false;
+        }
     }
 
     public function query($sql, $params = []) {

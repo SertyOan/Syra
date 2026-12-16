@@ -23,6 +23,11 @@ abstract class ModelObject {
     }
 
     final public static function myTable() {
+        if (static::DATABASE_SCHEMA === '') {
+            // no schema, use the table name directly
+            // this case occurs for SQLite databases when using MySql/ModelObject
+            return '`'.static::DATABASE_TABLE.'`';
+        }
         return '`'.static::DATABASE_SCHEMA.'`.`'.static::DATABASE_TABLE.'`';
     }
 
